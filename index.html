@@ -1,0 +1,170 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #050609;
+  color: #fff;
+  font-family: Arial, sans-serif;
+  padding-bottom: 100px;
+}
+
+header {
+  background: #050609;
+  padding: 22px 15px;
+  text-align: left;
+  border-bottom: 1px solid #252a35;
+}
+
+header h1 {
+  color: white;
+  font-size: 26px;
+  font-weight: 900;
+}
+
+header p {
+  color: #aaa;
+  margin-top: 6px;
+}
+
+nav {
+  display: flex;
+  justify-content: space-around;
+  background: #111319;
+  padding: 14px 4px;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  border-radius: 20px;
+}
+
+nav button {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.container {
+  padding: 16px;
+  max-width: 700px;
+  margin: auto;
+}
+
+h2 {
+  color: white;
+  margin: 15px 0;
+  font-size: 22px;
+}
+
+.section {
+  display: none;
+}
+
+.section.active {
+  display: block;
+}
+
+input {
+  width: 100%;
+  padding: 15px;
+  margin: 8px 0;
+  border: 1px solid #303b50;
+  border-radius: 13px;
+  background: #171c29;
+  color: white;
+  font-size: 15px;
+  outline: none;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 13px;
+}
+
+.card {
+  background:
+    linear-gradient(180deg, #183452aa, #071426f2),
+    linear-gradient(135deg, #183d68, #101725);
+  border: 1px solid #536b8b;
+  border-radius: 23px;
+  padding: 17px 12px;
+  min-height: 205px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 5px 18px #0008;
+}
+
+.diamond {
+  font-size: 38px;
+}
+
+.card h3 {
+  font-size: 24px;
+  margin: 8px 0;
+  color: white;
+}
+
+.price {
+  color: white;
+  font-size: 19px;
+  font-weight: 900;
+  margin: 12px 0;
+}
+
+.card button,
+.mainbtn {
+  background: linear-gradient(135deg, #35baff, #0874ed);
+  color: white;
+  border: 0;
+  border-radius: 50px;
+  padding: 13px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0 3px 12px #0874ed66;
+}
+
+.box {
+  background: #111722;
+  border: 1px solid #303b50;
+  border-radius: 18px;
+  padding: 17px;
+  margin-bottom: 15px;
+}
+
+.bottom {
+  position: fixed;
+  bottom: 10px;
+  left: 3%;
+  width: 94%;
+  background: #252a35ee;
+  border: 1px solid #697080;
+  border-radius: 35px;
+  display: flex;
+  justify-content: space-around;
+  padding: 15px 5px;
+  z-index: 20;
+  box-shadow: 0 5px 25px #000b;
+}
+
+.bottom button {
+  background: transparent;
+  border: 0;
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.small {
+  color: #aab5c8;
+  font-size: 12px;
+  margin-top: 10px;
+}
