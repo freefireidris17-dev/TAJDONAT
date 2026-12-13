@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="tg" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07090e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TAJDONAT" />
+  <title>TAJDONAT — Донати расмӣ ва зуди Free Fire ва PUBG Mobile</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            dark: {
+              950: '#07090e',
+              900: '#0d111a',
+              800: '#141a28',
+              700: '#1d2538',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #07090e;
+      color: #f8fafc;
+      font-family: 'Inter', sans-serif;
+    }
+    .glass-card {
+      background: rgba(20, 26, 40, 0.75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .ff-glow {
+      box-shadow: 0 0 25px rgba(249, 115, 22, 0.25);
+    }
+    .pubg-glow {
+      box-shadow: 0 0 25px rgba(234, 179, 8, 0.25);
+    }
+    .dc-gradient {
+      background: linear-gradient(135deg, #0066ff 0%, #00c6ff 100%);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #07090e;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1d2538;
+      border-radius: 3px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-orange-500 selection:text-white">
+
+  <!-- Background Ambient Glow -->
+  <div id="ambient-bg" class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+    <div id="glow-orb-1" class="absolute -top-40 -left-40 w-96 h-96 rounded-full bg-orange-500/15 blur-[120px] transition-colors duration-500"></div>
+    <div id="glow-orb-2" class="absolute top-1/2 -right-40 w-96 h-96 rounded-full bg-amber-500/10 blur-[120px] transition-colors duration-500"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="sticky top-0 z-40 glass-card border-b border-white/10">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#" class="flex items-center gap-2.5 group">
+        <div id="logo-badge" class="w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center font-black text-xl text-white shadow-lg transition-all duration-300">
+          TD
+        </div>
+        <div>
+          <span class="font-black text-xl tracking-tight text-white">TAJ<span id="logo-accent" class="text-orange-500 transition-colors duration-300">DONAT</span></span>
+          <span class="block text-[10px] text-slate-400 font-medium -mt-1">Барномаи расмии донат • TJS</span>
+        </div>
+      </a>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="install-app-btn" onclick="installApp()" class="hidden items-center gap-1.5 px-3 py-2 rounded-xl bg-orange-500/15 hover:bg-orange-500/25 border border-orange-500/30 text-xs sm:text-sm font-semibold text-orange-300 transition">
+          <span>📲</span>
+          <span class="hidden sm:inline">Насби барнома</span>
+        </button>
+
+        <button onclick="openOrdersModal()" class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-dark-800 hover:bg-dark-700 border border-white/10 text-xs sm:text-sm font-semibold text-slate-200 transition">
+          <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+          <span>Фармоишҳои ман</span>
+          <span id="orders-badge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-sky-500 text-white rounded-full">0</span>
+        </button>
+
+        <a href="https://wa.me/992939159898?text=%D0%A1%D0%B0%D0%BB%D0%BE%D0%BC%20TAJDONAT!%20%D0%91%D0%B0%20%D0%BC%D0%B0%D0%BD%20%D0%BA%D3%AF%D0%BC%D0%B0%D0%BA%20%D0%BB%D0%BE%D0%B7%D0%B8%D0%BC%20%D0%B0%D1%81%D1%82." target="_blank" class="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-xs sm:text-sm font-semibold text-emerald-400 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+          <span class="hidden sm:inline">WhatsApp</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="relative z-10 flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-10">
+
+    <!-- Hero Banner -->
+    <div class="glass-card rounded-3xl p-6 sm:p-8 mb-8 relative overflow-hidden">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div class="max-w-xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 text-xs font-bold mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+            Интиқол дар 1–3 дақиқа • Бо ID
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-black text-white leading-tight mb-2">
+            Донати арзон ва боэътимод барои <span id="hero-game-name" class="text-orange-500">Free Fire</span>
+          </h1>
+          <p class="text-slate-400 text-sm sm:text-base">
+            Алмаз ва UC-ро бе воридшавӣ ба аккаунт (танҳо бо ID) ва пардохти осон тавассути <strong class="text-sky-400">Душанбе Сити (QR / Ҳамён)</strong> харидорӣ намоед.
+          </p>
+        </div>
+
+        <!-- Payment Partner Badge -->
+        <div class="flex items-center gap-3 bg-dark-900/90 border border-sky-500/30 rounded-2xl p-4 shrink-0">
+          <div class="w-12 h-12 rounded-xl dc-gradient flex items-center justify-center font-black text-white text-lg shadow-lg shadow-sky-500/20">
+            DC
+          </div>
+          <div>
+            <div class="text-xs text-slate-400 font-medium">Пардохти расмӣ бо</div>
+            <div class="text-base font-extrabold text-white">Dushanbe City QR</div>
+            <div class="text-[11px] text-emerald-400 font-semibold">Комиссия 0% • TJS</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Step 1: Game Selector -->
+    <div class="mb-8">
+      <div class="flex items-center gap-2.5 mb-4">
+        <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-sm font-black text-white">1</span>
+        <h2 class="text-lg sm:text-xl font-bold text-white">Бозиро интихоб кунед</h2>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 max-w-xl">
+        <!-- Free Fire Tab -->
+        <button id="btn-game-ff" onclick="selectGame('ff')" class="relative p-4 rounded-2xl border-2 border-orange-500 bg-orange-500/10 text-left transition-all duration-300 flex items-center gap-3.5 ff-glow">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-600 flex items-center justify-center text-2xl shrink-0 shadow-md">
+            💎
+          </div>
+          <div>
+            <div class="font-extrabold text-white text-base sm:text-lg">Free Fire</div>
+            <div class="text-xs text-orange-300 font-medium">Алмаз ва Ваучер</div>
+          </div>
+          <div id="check-ff" class="absolute top-3 right-3 w-5 h-5 rounded-full bg-orange-500 text-white flex items-center justify-center text-xs font-bold">✓</div>
+        </button>
+
+        <!-- PUBG Mobile Tab -->
+        <button id="btn-game-pubg" onclick="selectGame('pubg')" class="relative p-4 rounded-2xl border-2 border-white/10 bg-dark-800/70 hover:border-white/25 text-left transition-all duration-300 flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center text-2xl shrink-0 shadow-md">
+            🪙
+          </div>
+          <div>
+            <div class="font-extrabold text-white text-base sm:text-lg">PUBG Mobile</div>
+            <div class="text-xs text-slate-400 font-medium">Unknown Cash (UC)</div>
+          </div>
+          <div id="check-pubg" class="hidden absolute top-3 right-3 w-5 h-5 rounded-full bg-yellow-500 text-dark-950 flex items-center justify-center text-xs font-bold">✓</div>
+        </button>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <!-- Left Column: ID Input & Packages -->
+      <div class="lg:col-span-8 space-y-8">
+
+        <!-- Step 2: Player ID -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-sm font-black text-white">2</span>
+              <h2 class="text-lg font-bold text-white">ID-и бозингарро ворид кунед</h2>
+            </div>
+            <button onclick="openHelpModal()" class="text-xs font-semibold text-sky-400 hover:text-sky-300 underline underline-offset-4">
+              ID-ро аз куҷо ёбем?
+            </button>
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-3">
+            <div class="relative flex-1">
+              <input
+                type="text"
+                id="player-id-input"
+                inputmode="numeric"
+                placeholder="Масалан: 1234567890"
+                oninput="handleIdInput(this.value)"
+                class="w-full bg-dark-950 border border-white/15 focus:border-orange-500 rounded-xl px-4 py-3.5 text-white font-bold tracking-wider placeholder:text-slate-600 placeholder:font-normal focus:outline-none transition"
+              />
+              <span id="id-clear-btn" onclick="clearPlayerId()" class="hidden absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-500 hover:text-white cursor-pointer text-sm">✕</span>
+            </div>
+            <button onclick="verifyPlayerId()" id="verify-id-btn" class="px-5 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm transition shrink-0">
+              Санҷиши ID
+            </button>
+          </div>
+
+          <!-- Verification Status Message -->
+          <div id="id-status-box" class="hidden mt-3 px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2"></div>
+        </div>
+
+        <!-- Step 3: Packages -->
+        <div class="glass-card rounded-2xl p-5 sm:p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-5">
+            <div class="flex items-center gap-2.5">
+              <span class="w-7 h-7 rounded-lg bg-white/10 flex items-center justify-center text-sm font-black text-white">3</span>
+              <h2 class="text-lg font-bold text-white">Бастаро интихоб кунед</h2>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-400 text-xs font-extrabold">
+              ⚡ СУПЕР ТАХФИФ — Нархҳои рекордӣ!
+            </span>
+          </div>
+
+          <!-- Packages Grid -->
+          <div id="packages-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-3.5">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Column: Order Summary & Checkout -->
+      <div class="lg:col-span-4">
+        <div class="glass-card rounded-2xl p-5 sm:p-6 sticky top-24 border border-white/10">
+          <h3 class="text-lg font-extrabold text-white mb-4 flex items-center gap-2">
+            <span>Тафсилоти фармоиш</span>
+          </h3>
+
+          <div class="space-y-3 text-sm border-b border-white/10 pb-4 mb-4">
+            <div class="flex justify-between">
+              <span class="text-slate-400">Бозӣ:</span>
+              <span id="summary-game" class="font-bold text-white">Free Fire</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">ID-и бозингар:</span>
+              <span id="summary-id" class="font-mono font-bold text-slate-500">Ворид нашудааст</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Баста:</span>
+              <span id="summary-package" class="font-bold text-slate-500">Интихоб нашудааст</span>
+            </div>
+            <div class="flex justify-between">
+              <span class="text-slate-400">Усули пардохт:</span>
+              <span class="font-bold text-sky-400">Душанбе Сити (QR)</span>
+            </div>
+          </div>
+
+          <!-- Promo Code -->
+          <div class="mb-4">
+            <label class="block text-xs text-slate-400 font-medium mb-1.5">Промокод (агар дошта бошед)</label>
+            <div class="flex gap-2">
+              <input type="text" id="promo-input" placeholder="TAJ2026" class="flex-1 bg-dark-950 border border-white/10 rounded-xl px-3 py-2 text-xs uppercase font-bold text-white focus:outline-none focus:border-sky-500">
+              <button onclick="applyPromo()" class="px-3.5 py-2 rounded-xl bg-dark-700 hover:bg-dark-600 text-xs font-bold text-white transition">Татбиқ</button>
+            </div>
+            <p id="promo-msg" class="hidden text-[11px] mt-1.5 font-semibold"></p>
+          </div>
+
+          <!-- Total Price -->
+          <div class="bg-dark-950/80 rounded-xl p-4 mb-5 border border-white/5">
+            <div class="flex items-center justify-between">
+              <span class="text-slate-400 text-sm font-medium">Маблағи пардохт:</span>
+              <div class="text-right">
+                <span id="summary-price" class="text-2xl font-black text-white">0.00 TJS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Checkout Button -->
+          <button id="checkout-btn" onclick="openPaymentModal()" class="w-full py-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:opacity-95 active:scale-[0.99] text-white font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2">
+            <span>Пардохт бо Душанбе Сити</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+          </button>
+
+          <p id="checkout-error" class="hidden text-center text-xs text-rose-400 font-semibold mt-3"></p>
+
+          <div class="mt-4 flex items-center justify-center gap-4 text-[11px] text-slate-500">
+            <span class="flex items-center gap-1">🔒 100% Бехатар</span>
+            <span class="flex items-center gap-1">⚡ Интиқоли фаврӣ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="relative z-10 border-t border-white/10 bg-dark-900/60 mt-12 py-6">
+    <div class="max-w-6xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+      <div>© 2026 <strong class="text-slate-300">TAJDONAT</strong>. Ҳамаи ҳуқуқҳо маҳфузанд.</div>
+      <div class="flex items-center gap-4">
+        <span>Free Fire Diamonds</span>
+        <span>•</span>
+        <span>PUBG Mobile UC</span>
+        <span>•</span>
+        <span>Dushanbe City TJS</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- PAYMENT MODAL (DUSHANBE CITY QR + WALLET) -->
+  <div id="payment-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-dark-900 border border-white/15 rounded-3xl max-w-md w-full p-5 sm:p-6 relative shadow-2xl max-h-[92vh] overflow-y-auto">
+      <button onclick="closePaymentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">✕</button>
+
+      <!-- DC Header -->
+      <div class="flex items-center gap-3 mb-4">
+        <div class="w-11 h-11 rounded-2xl dc-gradient flex items-center justify-center font-black text-white text-lg">DC</div>
+        <div>
+          <h3 class="text-lg font-extrabold text-white">Пардохт бо Душанбе Сити</h3>
+          <p class="text-xs text-slate-400">QR-кодро скан кунед ё ба рақам интиқол диҳед</p>
+        </div>
+      </div>
+
+      <!-- Amount Box -->
+      <div class="bg-sky-500/10 border border-sky-500/30 rounded-2xl p-3.5 mb-4 flex items-center justify-between">
+        <div>
+          <div class="text-xs text-sky-300 font-medium">Маблағи дақиқ барои пардохт:</div>
+          <div id="modal-amount" class="text-2xl font-black text-white mt-0.5">0.00 TJS</div>
+        </div>
+        <button onclick="copyText('modal-amount-raw', this)" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-bold transition">
+          Нусха
+        </button>
+        <span id="modal-amount-raw" class="hidden">0.00</span>
+      </div>
+
+      <!-- QR Code Card (DC QR: 9762 0001 6273 0120) -->
+      <div class="bg-white rounded-2xl p-4 mb-4 text-center shadow-lg">
+        <img
+          id="dc-qr-img"
+          src="qr.jpg"
+          onerror="this.onerror=null; this.src='https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=6&data=9762000162730120';"
+          alt="Dushanbe City QR 9762 0001 6273 0120"
+          class="w-48 h-48 mx-auto object-contain rounded-lg"
+        />
+        <div class="mt-2.5 pt-2.5 border-t border-slate-200 flex items-center justify-between px-1">
+          <div class="flex items-center gap-1.5 text-left">
+            <span class="px-1.5 py-0.5 rounded bg-sky-600 text-white font-black text-[10px]">DC</span>
+            <span class="font-mono text-xs sm:text-sm font-extrabold text-slate-800">QR: 9762 0001 6273 0120</span>
+            <span id="dc-qr-code" class="hidden">9762000162730120</span>
+          </div>
+          <button onclick="copyText('dc-qr-code', this)" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-[11px] font-bold transition">
+            Нусха
+          </button>
+        </div>
+      </div>
+
+      <!-- Dushanbe City Phone Requisite -->
+      <div class="mb-4">
+        <div class="bg-dark-950 border border-sky-500/25 rounded-xl p-3.5 flex items-center justify-between">
+          <div>
+            <div class="text-[11px] text-slate-400">Ё ба рақами Душанбе Сити (DC Next):</div>
+            <div class="font-mono text-base font-extrabold text-white tracking-wide mt-0.5">+992 93 915 98 98</div>
+            <span id="dc-phone" class="hidden">939159898</span>
+          </div>
+          <button onclick="copyText('dc-phone', this)" class="px-3.5 py-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-xs font-bold text-sky-300 transition">
+            Нусха
+          </button>
+        </div>
+      </div>
+
+      <!-- Receipt Upload -->
+      <div class="mb-4">
+        <label class="block text-xs font-bold text-slate-300 mb-1.5">Сурати чек (скриншот)-ро боргузорӣ кунед:</label>
+        <label class="flex flex-col items-center justify-center w-full h-20 border-2 border-dashed border-white/20 hover:border-sky-500 rounded-2xl cursor-pointer bg-dark-950/60 transition">
+          <div id="upload-placeholder" class="text-center px-4">
+            <span class="text-xs font-semibold text-sky-400">+ Интихоби скриншоти чек</span>
+            <span class="block text-[10px] text-slate-500 mt-0.5">PNG, JPG ё PDF</span>
+          </div>
+          <div id="upload-done" class="hidden text-center px-4">
+            <span class="text-xs font-bold text-emerald-400">✓ Чек интихоб шуд:</span>
+            <span id="upload-filename" class="block text-[11px] text-slate-300 truncate max-w-[240px]"></span>
+          </div>
+          <input type="file" id="receipt-file" accept="image/*" class="hidden" onchange="handleReceiptUpload(this)">
+        </label>
+      </div>
+
+      <!-- Confirm Buttons -->
+      <div class="space-y-2.5">
+        <button onclick="confirmOrder()" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-dark-950 font-black text-sm transition shadow-lg shadow-emerald-500/20">
+          ✓ Ман пардохт кардам (Тасдиқ)
+        </button>
+        <a id="whatsapp-send-btn" href="#" target="_blank" class="w-full py-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/30 text-emerald-400 font-bold text-xs flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+          <span>Ирсоли фаврии чек ба WhatsApp-и Админ</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HELP MODAL (HOW TO FIND ID) -->
+  <div id="help-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-dark-900 border border-white/15 rounded-3xl max-w-md w-full p-6 relative">
+      <button onclick="closeHelpModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">✕</button>
+      <h3 class="text-lg font-extrabold text-white mb-4">ID-и бозингарро аз куҷо ёбем?</h3>
+      <div class="space-y-4 text-xs sm:text-sm text-slate-300">
+        <div class="p-3.5 rounded-xl bg-dark-950 border border-white/10">
+          <div class="font-bold text-orange-400 mb-1">💎 Дар Free Fire:</div>
+          <p>Ба бозӣ ворид шавед → Дар кунҷи чапи боло ба рӯи <strong>Профил (Аватар)</strong> пахш кунед → Дар зери номи шумо рақами <strong>UID</strong> навишта шудааст.</p>
+        </div>
+        <div class="p-3.5 rounded-xl bg-dark-950 border border-white/10">
+          <div class="font-bold text-yellow-400 mb-1">🪙 Дар PUBG Mobile:</div>
+          <p>Ба бозӣ ворид шавед → Дар кунҷи рости боло ба <strong>Аватар</strong> пахш кунед → Дар болои расми профил рақами <strong>ID</strong> (одатан 9–10 рақам) нишон дода шудааст.</p>
+        </div>
+      </div>
+      <button onclick="closeHelpModal()" class="mt-5 w-full py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-sm">Фаҳмо</button>
+    </div>
+  </div>
+
+  <!-- ORDERS HISTORY MODAL -->
+  <div id="orders-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-dark-900 border border-white/15 rounded-3xl max-w-md w-full p-6 relative max-h-[85vh] overflow-y-auto">
+      <button onclick="closeOrdersModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-slate-300">✕</button>
+      <h3 class="text-lg font-extrabold text-white mb-4">Фармоишҳои ман</h3>
+      <div id="orders-list" class="space-y-3">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Dynamic PWA Web App Manifest
+    const manifestData = {
+      name: 'TAJDONAT — Донати Free Fire ва PUBG Mobile',
+      short_name: 'TAJDONAT',
+      start_url: '.',
+      display: 'standalone',
+      background_color: '#07090e',
+      theme_color: '#07090e',
+      description: 'Донати расмӣ ва зуди Free Fire ва PUBG Mobile бо пардохти Душанбе Сити (TJS).',
+      icons: [
+        {
+          src: 'qr.jpg',
+          sizes: '192x192 512x512',
+          type: 'image/jpeg'
+        }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifestData)], { type: 'application/json' });
+    const manifestUrl = URL.createObjectURL(manifestBlob);
+    const manifestLink = document.createElement('link');
+    manifestLink.rel = 'manifest';
+    manifestLink.href = manifestUrl;
+    document.head.appendChild(manifestLink);
+
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const btn = document.getElementById('install-app-btn');
+      if (btn) {
+        btn.classList.remove('hidden');
+        btn.classList.add('flex');
+      }
+    });
+
+    function installApp() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.finally(() => {
+          deferredPrompt = null;
+          const btn = document.getElementById('install-app-btn');
+          if (btn) {
+            btn.classList.add('hidden');
+            btn.classList.remove('flex');
+          }
+        });
+      }
+    }
+
+    // Packages Data (All prices include +1.50 TJS)
+    const PACKAGES = {
+      ff: [
+        { id: 'ff-100', amount: '100 + 10 Алмаз', price: 7.50, oldPrice: 12.00, tag: '', icon: '💎' },
+        { id: 'ff-weekly', amount: 'Ваучери ҳафтаина', price: 12.50, oldPrice: 20.00, tag: 'ХИТ', icon: '🎟️' },
+        { id: 'ff-310', amount: '310 + 31 Алмаз', price: 19.50, oldPrice: 32.00, tag: '', icon: '💎' },
+        { id: 'ff-520', amount: '520 + 52 Алмаз', price: 30.50, oldPrice: 50.00, tag: 'МАЪМУЛ', icon: '💎' },
+        { id: 'ff-monthly', amount: 'Ваучери моҳона', price: 53.50, oldPrice: 85.00, tag: 'ФОИДАНОК', icon: '👑' },
+        { id: 'ff-1060', amount: '1060 + 106 Алмаз', price: 59.50, oldPrice: 98.00, tag: '', icon: '💎' },
+        { id: 'ff-2180', amount: '2180 + 218 Алмаз', price: 116.50, oldPrice: 190.00, tag: '', icon: '💎' },
+        { id: 'ff-5600', amount: '5600 + 560 Алмаз', price: 286.50, oldPrice: 460.00, tag: 'VIP', icon: '🔥' }
+      ],
+      pubg: [
+        { id: 'pubg-60', amount: '60 UC', price: 7.50, oldPrice: 12.00, tag: '', icon: '🪙' },
+        { id: 'pubg-325', amount: '325 UC', price: 29.50, oldPrice: 48.00, tag: 'МАЪМУЛ', icon: '🪙' },
+        { id: 'pubg-660', amount: '660 UC', price: 57.50, oldPrice: 95.00, tag: 'ХИТ', icon: '🪙' },
+        { id: 'pubg-1800', amount: '1800 UC', price: 141.50, oldPrice: 230.00, tag: '', icon: '🪙' },
+        { id: 'pubg-3850', amount: '3850 UC', price: 281.50, oldPrice: 450.00, tag: 'ФОИДАНОК', icon: '👑' },
+        { id: 'pubg-8100', amount: '8100 UC', price: 551.50, oldPrice: 890.00, tag: 'VIP', icon: '🔥' }
+      ]
+    };
+
+    const ADMIN_WHATSAPP = '992939159898';
+
+    let state = {
+      game: 'ff',
+      playerId: '',
+      selectedPkg: null,
+      discount: 0,
+      orders: JSON.parse(localStorage.getItem('tajdonat_orders') || '[]')
+    };
+
+    function formatPrice(val) {
+      return val.toFixed(2) + ' TJS';
+    }
+
+    function selectGame(game) {
+      state.game = game;
+      state.selectedPkg = null;
+
+      const isFF = game === 'ff';
+      const btnFF = document.getElementById('btn-game-ff');
+      const btnPubg = document.getElementById('btn-game-pubg');
+      const checkFF = document.getElementById('check-ff');
+      const checkPubg = document.getElementById('check-pubg');
+      const heroName = document.getElementById('hero-game-name');
+      const logoAccent = document.getElementById('logo-accent');
+      const logoBadge = document.getElementById('logo-badge');
+      const checkoutBtn = document.getElementById('checkout-btn');
+      const orb1 = document.getElementById('glow-orb-1');
+
+      if (isFF) {
+        btnFF.className = 'relative p-4 rounded-2xl border-2 border-orange-500 bg-orange-500/10 text-left transition-all duration-300 flex items-center gap-3.5 ff-glow';
+        btnPubg.className = 'relative p-4 rounded-2xl border-2 border-white/10 bg-dark-800/70 hover:border-white/25 text-left transition-all duration-300 flex items-center gap-3.5';
+        checkFF.classList.remove('hidden');
+        checkPubg.classList.add('hidden');
+        heroName.textContent = 'Free Fire';
+        heroName.className = 'text-orange-500';
+        logoAccent.className = 'text-orange-500 transition-colors duration-300';
+        logoBadge.className = 'w-10 h-10 rounded-xl bg-gradient-to-br from-orange-500 to-amber-600 flex items-center justify-center font-black text-xl text-white shadow-lg transition-all duration-300';
+        checkoutBtn.className = 'w-full py-4 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:opacity-95 active:scale-[0.99] text-white font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2';
+        orb1.className = 'absolute -top-40 -left-40 w-96 h-96 rounded-full bg-orange-500/15 blur-[120px] transition-colors duration-500';
+        document.getElementById('summary-game').textContent = 'Free Fire';
+      } else {
+        btnPubg.className = 'relative p-4 rounded-2xl border-2 border-yellow-500 bg-yellow-500/10 text-left transition-all duration-300 flex items-center gap-3.5 pubg-glow';
+        btnFF.className = 'relative p-4 rounded-2xl border-2 border-white/10 bg-dark-800/70 hover:border-white/25 text-left transition-all duration-300 flex items-center gap-3.5';
+        checkPubg.classList.remove('hidden');
+        checkFF.classList.add('hidden');
+        heroName.textContent = 'PUBG Mobile';
+        heroName.className = 'text-yellow-400';
+        logoAccent.className = 'text-yellow-400 transition-colors duration-300';
+        logoBadge.className = 'w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center font-black text-xl text-dark-950 shadow-lg transition-all duration-300';
+        checkoutBtn.className = 'w-full py-4 rounded-xl bg-gradient-to-r from-yellow-500 to-amber-500 hover:opacity-95 active:scale-[0.99] text-dark-950 font-extrabold text-base shadow-lg transition flex items-center justify-center gap-2';
+        orb1.className = 'absolute -top-40 -left-40 w-96 h-96 rounded-full bg-yellow-500/15 blur-[120px] transition-colors duration-500';
+        document.getElementById('summary-game').textContent = 'PUBG Mobile';
+      }
+
+      renderPackages();
+      updateSummary();
+    }
+
+    function renderPackages() {
+      const grid = document.getElementById('packages-grid');
+      const items = PACKAGES[state.game];
+      const activeBorder = state.game === 'ff' ? 'border-orange-500 bg-orange-500/15' : 'border-yellow-500 bg-yellow-500/15';
+
+      grid.innerHTML = items.map(pkg => {
+        const isSelected = state.selectedPkg && state.selectedPkg.id === pkg.id;
+        return `
+          <div onclick="selectPackage('${pkg.id}')" class="relative cursor-pointer rounded-2xl p-4 border-2 transition-all duration-200 flex flex-col justify-between ${isSelected ? activeBorder : 'border-white/10 bg-dark-900/80 hover:border-white/25'}">
+            ${pkg.tag ? `<span class="absolute -top-2.5 right-3 px-2 py-0.5 rounded-md text-[10px] font-black tracking-wide ${state.game === 'ff' ? 'bg-orange-500 text-white' : 'bg-yellow-500 text-dark-950'}">${pkg.tag}</span>` : ''}
+            <div>
+              <div class="text-2xl mb-2">${pkg.icon}</div>
+              <div class="font-extrabold text-white text-sm sm:text-base leading-snug">${pkg.amount}</div>
+            </div>
+            <div class="mt-3 pt-2.5 border-t border-white/10">
+              <div class="text-[11px] text-slate-500 line-through">${formatPrice(pkg.oldPrice)}</div>
+              <div class="text-base sm:text-lg font-black ${state.game === 'ff' ? 'text-orange-400' : 'text-yellow-400'}">${formatPrice(pkg.price)}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectPackage(pkgId) {
+      state.selectedPkg = PACKAGES[state.game].find(p => p.id === pkgId);
+      document.getElementById('checkout-error').classList.add('hidden');
+      renderPackages();
+      updateSummary();
+    }
+
+    function handleIdInput(val) {
+      const cleaned = val.replace(/\D/g, '');
+      document.getElementById('player-id-input').value = cleaned;
+      state.playerId = cleaned;
+
+      const clearBtn = document.getElementById('id-clear-btn');
+      if (cleaned.length > 0) clearBtn.classList.remove('hidden');
+      else clearBtn.classList.add('hidden');
+
+      document.getElementById('id-status-box').classList.add('hidden');
+      document.getElementById('checkout-error').classList.add('hidden');
+      updateSummary();
+    }
+
+    function clearPlayerId() {
+      document.getElementById('player-id-input').value = '';
+      state.playerId = '';
+      document.getElementById('id-clear-btn').classList.add('hidden');
+      document.getElementById('id-status-box').classList.add('hidden');
+      updateSummary();
+    }
+
+    function verifyPlayerId() {
+      const box = document.getElementById('id-status-box');
+      if (!state.playerId || state.playerId.length < 6) {
+        box.className = 'mt-3 px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 bg-rose-500/15 border border-rose-500/30 text-rose-400';
+        box.innerHTML = '⚠️ Лутфан ID-и дуруст (ҳадди ақал 6 рақам) ворид кунед.';
+        box.classList.remove('hidden');
+        return;
+      }
+
+      box.className = 'mt-3 px-4 py-2.5 rounded-xl text-xs font-semibold flex items-center gap-2 bg-emerald-500/15 border border-emerald-500/30 text-emerald-400';
+      box.innerHTML = `✓ ID-и <strong>${state.playerId}</strong> (${state.game === 'ff' ? 'Free Fire' : 'PUBG Mobile'}) омодаи қабули донат аст!`;
+      box.classList.remove('hidden');
+    }
+
+    function applyPromo() {
+      const code = document.getElementById('promo-input').value.trim().toUpperCase();
+      const msg = document.getElementById('promo-msg');
+      if (code === 'TAJ2026' || code === 'TAJDONAT') {
+        state.discount = 1.00;
+        msg.textContent = '✓ Промокод фаъол шуд: -1.00 TJS тахфиф!';
+        msg.className = 'text-[11px] mt-1.5 font-semibold text-emerald-400';
+      } else {
+        state.discount = 0;
+        msg.textContent = '✕ Промокод нодуруст аст (Санҷед: TAJ2026)';
+        msg.className = 'text-[11px] mt-1.5 font-semibold text-rose-400';
+      }
+      msg.classList.remove('hidden');
+      updateSummary();
+    }
+
+    function getFinalPrice() {
+      if (!state.selectedPkg) return 0;
+      return Math.max(1, state.selectedPkg.price - state.discount);
+    }
+
+    function updateSummary() {
+      const idEl = document.getElementById('summary-id');
+      const pkgEl = document.getElementById('summary-package');
+      const priceEl = document.getElementById('summary-price');
+
+      if (state.playerId) {
+        idEl.textContent = state.playerId;
+        idEl.className = 'font-mono font-bold text-white';
+      } else {
+        idEl.textContent = 'Ворид нашудааст';
+        idEl.className = 'font-mono font-bold text-slate-500';
+      }
+
+      if (state.selectedPkg) {
+        pkgEl.textContent = state.selectedPkg.amount;
+        pkgEl.className = 'font-bold text-white';
+        priceEl.textContent = formatPrice(getFinalPrice());
+      } else {
+        pkgEl.textContent = 'Интихоб нашудааст';
+        pkgEl.className = 'font-bold text-slate-500';
+        priceEl.textContent = '0.00 TJS';
+      }
+    }
+
+    function openPaymentModal() {
+      const err = document.getElementById('checkout-error');
+      if (!state.playerId || state.playerId.length < 6) {
+        err.textContent = '⚠️ Аввал ID-и бозингарро ворид кунед!';
+        err.classList.remove('hidden');
+        document.getElementById('player-id-input').focus();
+        return;
+      }
+      if (!state.selectedPkg) {
+        err.textContent = '⚠️ Лутфан ягон бастаи Алмаз ё UC-ро интихоб кунед!';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const finalPrice = getFinalPrice();
+      document.getElementById('modal-amount').textContent = formatPrice(finalPrice);
+      document.getElementById('modal-amount-raw').textContent = finalPrice.toFixed(2);
+
+      // Prepare WhatsApp message link
+      const gameName = state.game === 'ff' ? 'Free Fire' : 'PUBG Mobile';
+      const text = encodeURIComponent(
+        `Салом TAJDONAT! Ман пардохт кардам (Душанбе Сити QR: 9762000162730120):\n` +
+        `🎮 Бозӣ: ${gameName}\n` +
+        `🆔 ID: ${state.playerId}\n` +
+        `📦 Баста: ${state.selectedPkg.amount}\n` +
+        `💰 Маблағ: ${formatPrice(finalPrice)}`
+      );
+      document.getElementById('whatsapp-send-btn').href = `https://wa.me/${ADMIN_WHATSAPP}?text=${text}`;
+
+      const modal = document.getElementById('payment-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePaymentModal() {
+      const modal = document.getElementById('payment-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function copyText(elementId, btn) {
+      const text = document.getElementById(elementId).textContent.trim();
+      navigator.clipboard.writeText(text);
+      const orig = btn.textContent;
+      btn.textContent = 'Нусха шуд ✓';
+      setTimeout(() => btn.textContent = orig, 1500);
+    }
+
+    function handleReceiptUpload(input) {
+      if (input.files && input.files[0]) {
+        document.getElementById('upload-placeholder').classList.add('hidden');
+        document.getElementById('upload-done').classList.remove('hidden');
+        document.getElementById('upload-filename').textContent = input.files[0].name;
+      }
+    }
+
+    function confirmOrder() {
+      const order = {
+        id: 'TD-' + Math.floor(100000 + Math.random() * 900000),
+        game: state.game === 'ff' ? 'Free Fire' : 'PUBG Mobile',
+        playerId: state.playerId,
+        package: state.selectedPkg.amount,
+        price: formatPrice(getFinalPrice()),
+        date: new Date().toLocaleString('tg-TJ'),
+        status: 'Дар ҳоли санҷиш'
+      };
+
+      state.orders.unshift(order);
+      localStorage.setItem('tajdonat_orders', JSON.stringify(state.orders));
+      updateOrdersBadge();
+      closePaymentModal();
+      openOrdersModal();
+    }
+
+    function updateOrdersBadge() {
+      const badge = document.getElementById('orders-badge');
+      if (state.orders.length > 0) {
+        badge.textContent = state.orders.length;
+        badge.classList.remove('hidden');
+      }
+    }
+
+    function openOrdersModal() {
+      const list = document.getElementById('orders-list');
+      if (state.orders.length === 0) {
+        list.innerHTML = `<div class="text-center py-8 text-slate-500 text-sm">Шумо ҳоло ягон фармоиш надоред.</div>`;
+      } else {
+        list.innerHTML = state.orders.map(o => `
+          <div class="p-4 rounded-2xl bg-dark-950 border border-white/10 space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="font-mono text-xs font-bold text-sky-400">${o.id}</span>
+              <span class="px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-400 text-[10px] font-bold">${o.status}</span>
+            </div>
+            <div class="font-extrabold text-white text-sm">${o.game} — ${o.package}</div>
+            <div class="text-xs text-slate-400">ID: <strong class="text-slate-200">${o.playerId}</strong> • Нарх: <strong class="text-emerald-400">${o.price}</strong></div>
+            <div class="text-[10px] text-slate-500">${o.date}</div>
+          </div>
+        `).join('');
+      }
+
+      const modal = document.getElementById('orders-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrdersModal() {
+      const modal = document.getElementById('orders-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openHelpModal() {
+      const modal = document.getElementById('help-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeHelpModal() {
+      const modal = document.getElementById('help-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // Initialize
+    renderPackages();
+    updateOrdersBadge();
+  </script>
+</body>
+</html>
